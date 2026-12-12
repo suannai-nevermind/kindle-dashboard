@@ -1,0 +1,37 @@
+{
+  "showers": [
+    {"name": "Quadrantid", "month": 1, "day": 4, "dir": "Look north-east before dawn."},
+    {"name": "Lyrid", "month": 4, "day": 22, "dir": "Look east after midnight."},
+    {"name": "Eta Aquariid", "month": 5, "day": 6, "dir": "Best just before dawn."},
+    {"name": "Perseid", "month": 8, "day": 12, "dir": "Look north-east after midnight."},
+    {"name": "Orionid", "month": 10, "day": 21, "dir": "Look east after midnight."},
+    {"name": "Leonid", "month": 11, "day": 17, "dir": "Look east after midnight."},
+    {"name": "Geminid", "month": 12, "day": 13, "dir": "Look east after midnight."}
+  ],
+  "facts": [
+    "Sunlight takes about 8 minutes and 20 seconds to reach Earth.",
+    "The Moon drifts about 3.8 cm farther from Earth every year.",
+    "A day on Venus is longer than a year on Venus.",
+    "Jupiter’s Great Red Spot is a storm wider than Earth.",
+    "Neutron stars can spin hundreds of times per second.",
+    "The Andromeda Galaxy is about 2.5 million light-years away.",
+    "Saturn is less dense than water.",
+    "Olympus Mons on Mars is about two and a half times taller than Everest.",
+    "The light of Polaris left the star roughly 430 years ago.",
+    "We always see the same face of the Moon: it is tidally locked.",
+    "One teaspoon of neutron star matter would weigh billions of tonnes.",
+    "The Milky Way is about 100,000 light-years across.",
+    "A year on Neptune lasts about 165 Earth years.",
+    "Mercury has almost no atmosphere, so its nights fall below −170 °C.",
+    "The Sun holds about 99.8 % of the Solar System’s mass.",
+    "Light from the cosmic microwave background is about 13.8 billion years old.",
+    "Uranus rotates on its side, tilted about 98 degrees.",
+    "The Orion Nebula is a stellar nursery about 1,300 light-years away.",
+    "Betelgeuse is so large it would swallow the orbit of Mars.",
+    "Earth’s rotation is slowing: days grow longer by milliseconds per century.",
+    "The Pleiades star cluster is about 440 light-years away.",
+    "Footprints on the Moon can last millions of years: there is no wind.",
+    "Halley’s Comet returns about every 76 years; next in 2061.",
+    "Sirius, the brightest star at night, is about 8.6 light-years away."
+  ]
+}
