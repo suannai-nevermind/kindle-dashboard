@@ -144,6 +144,32 @@ def fmt_temp(t: float) -> str:
     return f"−{abs(v)}" if v < 0 else str(v)
 
 
+def get_almanac(now):
+    """Chinese lunar date + yi/ji almanac via cnlunar. Defensive: never raises."""
+    try:
+        import cnlunar
+        import datetime as _dt
+        lun = cnlunar.Lunar(_dt.datetime(now.year, now.month, now.day), godType="8char")
+        month_cn = lun.lunarMonthCn.rstrip("大小")
+        term = lun.todaySolarTerms
+        term = term if term and term != "无" else ""
+        yi = lun.goodThing[:5] or ["诸事不宜"]
+        ji = lun.badThing[:5] or ["诸事皆宜"]
+        return {
+            "lunar_date": f"{month_cn}{lun.lunarDayCn}",
+            "lunar_year": f"{lun.year8Char}年",
+            "zodiac": lun.chineseYearZodiac,
+            "ganzhi_day": f"{lun.day8Char}日",
+            "term": term,
+            "yi": "  ".join(yi),
+            "ji": "  ".join(ji),
+        }
+    except Exception as e:
+        print("almanac failed:", e, file=sys.stderr)
+        return {"lunar_date": "", "lunar_year": "", "zodiac": "",
+                "ganzhi_day": "", "term": "", "yi": "", "ji": ""}
+
+
 def build_context(sample: bool):
     tz = ZoneInfo(CONFIG["tz"])
     now = datetime.now(tz)
@@ -173,11 +199,13 @@ def build_context(sample: bool):
     word = words[n % len(words)]
     qlen = len(quote["text"])
     f, lit, mname = moon_phase(now)
+    almanac = get_almanac(now)
 
     def t(x):
         return "–" if x != x else fmt_temp(x)  # NaN check
 
     return {
+        **almanac,
         "weekday": now.strftime("%A"), "day": now.day,
         "month_year": now.strftime("%B %Y"), "week": now.isocalendar().week,
         "weather_icon": weather_svg(icon), "weather_text": text, "city": CONFIG["city"],
