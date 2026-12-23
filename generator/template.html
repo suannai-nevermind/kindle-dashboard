@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   body { margin: 0; background: #fff; }
-  .lbl { font-size: 18px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #555; }
+  .lbl { font-size: calc(19px * var(--s)); font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #555; }
   .serif { font-family: 'Instrument Serif', Georgia, serif; }
   .sc { font-family: 'Noto Sans SC', sans-serif; }
   .clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
@@ -13,52 +13,52 @@
 </style>
 </head>
 <body>
-<div id="dash" style="width: 1072px; height: 1448px; box-sizing: border-box; padding: 72px 76px 60px; background: #fff; color: #111; font-family: 'Space Grotesk', Arial, sans-serif; display: flex; flex-direction: column; gap: 44px">
+<div id="dash" style="--s: {{ s }}; width: 1072px; height: 1448px; box-sizing: border-box; padding: 68px 76px 56px; background: #fff; color: #111; font-family: 'Space Grotesk', Arial, sans-serif; display: flex; flex-direction: column; gap: 40px">
 
   <header style="display: flex; justify-content: space-between; align-items: flex-start">
     <div style="display: flex; flex-direction: column; gap: 4px">
-      <span style="font-size: 26px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">{{ weekday }}</span>
-      <div style="font-size: 190px; font-weight: 700; line-height: 0.82; letter-spacing: -0.04em">{{ day }}</div>
-      <span style="font-size: 30px">{{ month_year }} · Week {{ week }}</span>
-      {% if lunar_date %}<span class="sc" style="font-size: 27px; margin-top: 6px; color: #222">农历{{ lunar_date }} · {{ lunar_year }}（属{{ zodiac }}）</span>{% endif %}
+      <span style="font-size: calc(27px * var(--s)); font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase">{{ weekday }}</span>
+      <div style="font-size: 186px; font-weight: 700; line-height: 0.82; letter-spacing: -0.04em">{{ day }}</div>
+      <span style="font-size: calc(31px * var(--s))">{{ month_year }} · Week {{ week }}</span>
+      {% if lunar_date %}<span class="sc" style="font-size: calc(29px * var(--s)); margin-top: 6px; color: #222">农历{{ lunar_date }} · {{ lunar_year }}（属{{ zodiac }}）{% if term %} · {{ term }}{% endif %}</span>{% endif %}
     </div>
     <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px">
       {{ weather_icon | safe }}
       <span style="font-size: 96px; font-weight: 300; line-height: 0.9">{{ temp }}°</span>
-      <span style="font-size: 24px">{{ weather_text }} · {{ city }}</span>
+      <span style="font-size: calc(25px * var(--s))">{{ weather_text }} · {{ city }}</span>
     </div>
   </header>
 
   <section style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid #111; border-bottom: 1px solid #111">
-    <div style="padding: 18px 0; display: flex; flex-direction: column; gap: 4px"><span class="lbl" style="letter-spacing: 0.1em">High / Low</span><span style="font-size: 32px; font-weight: 500">{{ tmax }}° / {{ tmin }}°</span></div>
-    <div style="padding: 18px 0 18px 24px; border-left: 1px solid #111; display: flex; flex-direction: column; gap: 4px"><span class="lbl" style="letter-spacing: 0.1em">Rain</span><span style="font-size: 32px; font-weight: 500">{{ rain }} %</span></div>
-    <div style="padding: 18px 0 18px 24px; border-left: 1px solid #111; display: flex; flex-direction: column; gap: 4px"><span class="lbl" style="letter-spacing: 0.1em">Sunrise</span><span style="font-size: 32px; font-weight: 500">{{ sunrise }}</span></div>
-    <div style="padding: 18px 0 18px 24px; border-left: 1px solid #111; display: flex; flex-direction: column; gap: 4px"><span class="lbl" style="letter-spacing: 0.1em">Sunset</span><span style="font-size: 32px; font-weight: 500">{{ sunset }}</span></div>
+    <div style="padding: 18px 0; display: flex; flex-direction: column; gap: 4px"><span class="lbl" style="letter-spacing: 0.1em">High / Low</span><span style="font-size: calc(34px * var(--s)); font-weight: 500">{{ tmax }}° / {{ tmin }}°</span></div>
+    <div style="padding: 18px 0 18px 24px; border-left: 1px solid #111; display: flex; flex-direction: column; gap: 4px"><span class="lbl" style="letter-spacing: 0.1em">Rain</span><span style="font-size: calc(34px * var(--s)); font-weight: 500">{{ rain }} %</span></div>
+    <div style="padding: 18px 0 18px 24px; border-left: 1px solid #111; display: flex; flex-direction: column; gap: 4px"><span class="lbl" style="letter-spacing: 0.1em">Sunrise</span><span style="font-size: calc(34px * var(--s)); font-weight: 500">{{ sunrise }}</span></div>
+    <div style="padding: 18px 0 18px 24px; border-left: 1px solid #111; display: flex; flex-direction: column; gap: 4px"><span class="lbl" style="letter-spacing: 0.1em">Sunset</span><span style="font-size: calc(34px * var(--s)); font-weight: 500">{{ sunset }}</span></div>
   </section>
 
   <section style="display: flex; flex-direction: column; gap: 20px; flex-grow: 1; justify-content: center; min-height: 0">
-    <span style="font-size: 20px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase">Quote of the day</span>
-    <p class="serif" style="margin: 0; font-size: {{ quote_size }}px; line-height: 1.12">“{{ quote.text }}”</p>
-    <span style="font-size: 26px">— {{ quote.author }}{% if quote.source %}, <i class="serif" style="font-size: 30px">{{ quote.source }}</i>{% endif %}</span>
+    <span style="font-size: calc(21px * var(--s)); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase">Quote of the day</span>
+    <p class="serif" style="margin: 0; font-size: calc({{ quote_size }}px * var(--s)); line-height: 1.12">“{{ quote.text }}”</p>
+    <span style="font-size: calc(27px * var(--s))">— {{ quote.author }}{% if quote.source %}, <i class="serif" style="font-size: calc(31px * var(--s))">{{ quote.source }}</i>{% endif %}</span>
   </section>
 
-  <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; border-top: 1px solid #111; padding-top: 30px; height: 295px; box-sizing: border-box">
+  <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; border-top: 1px solid #111; padding-top: 28px; height: 300px; box-sizing: border-box">
     <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
       <span class="lbl">Wort des Tages · 每日一词</span>
-      <span style="font-size: {{ word_size }}px; font-weight: 700; line-height: 1.05">{{ word.word }}</span>
-      <span class="clamp3" style="font-size: 23px; line-height: 1.4">{{ word.en }}</span>
+      <span style="font-size: calc({{ word_size }}px * var(--s)); font-weight: 700; line-height: 1.05">{{ word.word }}</span>
+      <span class="clamp3" style="font-size: calc(24px * var(--s)); line-height: 1.4">{{ word.en }}</span>
     </div>
     <div style="display: flex; flex-direction: column; gap: 10px; min-width: 0">
       <span class="lbl">Tonight’s sky</span>
       <div style="display: flex; align-items: center; gap: 16px">
         {{ moon_icon | safe }}
-        <span style="font-size: 30px; font-weight: 500">{{ moon_name }}</span>
+        <span style="font-size: calc(31px * var(--s)); font-weight: 500">{{ moon_name }}</span>
       </div>
-      <span class="clamp3" style="font-size: 23px; line-height: 1.4">{{ sky_text }}</span>
+      <span class="clamp3" style="font-size: calc(24px * var(--s)); line-height: 1.4">{{ sky_text }}</span>
     </div>
   </section>
 
-  <footer style="display: flex; justify-content: space-between; gap: 32px; border-top: 3px solid #111; padding-top: 18px; font-size: 22px; line-height: 1.35; box-sizing: content-box">
+  <footer style="display: flex; justify-content: space-between; gap: 32px; border-top: 3px solid #111; padding-top: 16px; font-size: calc(23px * var(--s)); line-height: 1.35; box-sizing: content-box">
     <span class="clamp2">{{ headline }}</span>
     <span style="color: #555; white-space: nowrap">{{ updated }}</span>
   </footer>

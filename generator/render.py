@@ -206,6 +206,7 @@ def build_context(sample: bool):
 
     return {
         **almanac,
+        "s": float(os.environ.get("SCALE", "1.15")),
         "weekday": now.strftime("%A"), "day": now.day,
         "month_year": now.strftime("%B %Y"), "week": now.isocalendar().week,
         "weather_icon": weather_svg(icon), "weather_text": text, "city": CONFIG["city"],
